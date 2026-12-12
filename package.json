@@ -1,0 +1,75 @@
+{
+  "name": "fluxzip",
+  "productName": "FluxZip",
+  "version": "1.0.0",
+  "description": "FluxZip 流光压缩：支持 30+ 格式的压缩与解压工具",
+  "main": "src/main/main.js",
+  "author": "FluxZip",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/roundtrip.js",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "7zip-bin": "^5.2.0",
+    "node-unrar-js": "^2.0.2"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.fluxzip.app",
+    "productName": "FluxZip",
+    "copyright": "FluxZip",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/7zip-bin/mac/**",
+      "!node_modules/7zip-bin/linux/**",
+      "!node_modules/7zip-bin/win/ia32/**",
+      "!node_modules/7zip-bin/win/arm64/**"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "executableName": "FluxZip"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FluxZip 流光压缩",
+      "uninstallDisplayName": "FluxZip 流光压缩",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "language": "2052",
+      "installerLanguages": ["zh_CN"],
+      "include": "build/installer.nsh",
+      "artifactName": "FluxZip-Setup-${version}.exe",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "fileAssociations": [
+      { "ext": ["7z"], "name": "FluxZip.7z", "description": "7Z 压缩包", "role": "Viewer" },
+      { "ext": ["rar"], "name": "FluxZip.rar", "description": "RAR 压缩包", "role": "Viewer" },
+      { "ext": ["tar", "tgz", "txz", "tbz2", "tzst"], "name": "FluxZip.tar", "description": "TAR 归档", "role": "Viewer" },
+      { "ext": ["gz", "xz", "bz2", "zst", "lzma", "br"], "name": "FluxZip.stream", "description": "压缩文件", "role": "Viewer" },
+      { "ext": ["lzh", "lha", "arj", "cpio", "xar"], "name": "FluxZip.other", "description": "压缩归档", "role": "Viewer" }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+  <title>FluxZip</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="titlebar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-logo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e11a27"/><stop offset=".55" stop-color="#f2501a"/><stop offset="1" stop-color="#edab36"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="56" height="56" rx="17" fill="url(#lg-logo)"/>
+        <path d="M37 11 19 36h12l-4 17 18-26H33z" fill="#fff"/>
+      </svg>
+      <span class="brand-name">Flux<b>Zip</b></span>
+      <span class="brand-sub">流光压缩</span>
+    </div>
+    <div class="title-status" id="titleStatus"></div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="extract"><span class="nav-ic" data-icon="unpack"></span><span>解压</span></button>
+      <button class="nav-item" data-view="compress"><span class="nav-ic" data-icon="pack"></span><span>压缩</span></button>
+      <button class="nav-item" data-view="tasks"><span class="nav-ic" data-icon="pulse"></span><span>任务</span><em class="nav-badge" id="taskBadge" hidden>0</em></button>
+      <button class="nav-item" data-view="formats"><span class="nav-ic" data-icon="grid"></span><span>格式支持</span></button>
+      <button class="nav-item" data-view="settings"><span class="nav-ic" data-icon="sliders"></span><span>设置</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="activity" id="activity">
+        <svg viewBox="0 0 48 48" class="ring">
+          <defs>
+            <linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e11a27"/><stop offset=".6" stop-color="#f2501a"/><stop offset="1" stop-color="#edab36"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="20" class="ring-track"/>
+          <circle cx="24" cy="24" r="20" class="ring-fill" id="ringFill"/>
+        </svg>
+        <div class="activity-text">
+          <b id="activityTitle">空闲</b>
+          <span id="activitySub">拖入文件即可开始</span>
+        </div>
+      </div>
+      <div class="engine-line" id="engineLine"><i class="dot ok"></i><span>引擎就绪</span></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="view active" id="view-extract"></section>
+    <section class="view" id="view-compress"></section>
+    <section class="view" id="view-tasks"></section>
+    <section class="view" id="view-formats"></section>
+    <section class="view" id="view-settings"></section>
+  </main>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-half" data-zone="extract">
+      <div class="drop-orb"><span data-icon="unpack"></span></div>
+      <h2>解压</h2><p>松开以解压这些压缩包</p>
+    </div>
+    <div class="drop-half" data-zone="compress">
+      <div class="drop-orb"><span data-icon="pack"></span></div>
+      <h2>压缩</h2><p>松开以打包成新的压缩包</p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <div id="modalRoot"></div>
+  <script src="app.js"></script>
+</body>
+</html>
